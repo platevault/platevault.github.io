@@ -23,7 +23,8 @@
   minimumReleaseAge: "3 days",
   labels: ["dependencies"],
   // Renovate opens PRs for Dependabot security alerts (alerts on; Dependabot version updates off).
-  vulnerabilityAlerts: { labels: ["security"] },
+  // Security updates skip the release age wait above, so a vulnerability fix is not held back.
+  vulnerabilityAlerts: { labels: ["security"], minimumReleaseAge: null },
   lockFileMaintenance: {
     enabled: true,
     schedule: ["before 6am on the first day of the month"],
