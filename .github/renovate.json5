@@ -1,8 +1,19 @@
 // Renovate config. It extends the shared ci-workflows preset (github>sjors-agentic/ci-workflows//renovate/default)
 // and keeps only what this repository needs beyond it.
 {
-  $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: ["github>sjors-agentic/ci-workflows//renovate/default"],
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>sjors-agentic/ci-workflows//renovate/default"],
   // No PR build check exists (only license/cla), so nothing automerges until the repository has one.
-  automerge: false,
+  // The preset turns automerge on in its packageRules, vulnerabilityAlerts and lockFileMaintenance,
+  // and a matching packageRule overrides the top-level value, so each one is switched off here.
+  "automerge": false,
+  "vulnerabilityAlerts": { "automerge": false },
+  "lockFileMaintenance": { "automerge": false },
+  "packageRules": [
+    {
+      "description": "Last rule, so it overrides every preset rule: no automerge without a PR build check.",
+      "matchPackageNames": ["*"],
+      "automerge": false
+    }
+  ]
 }
